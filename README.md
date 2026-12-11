@@ -1,142 +1,125 @@
-# 🤖 DIO Agent
+# DIO Agent — Especialização em Segurança da Informação (AppSec)
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+## 1. Visão geral e objetivo
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+Este projeto registra uma especialização do **DIO Agent** (executado via **Hermes**) para atuar como mentor e analista de Segurança da Informação, com foco em **AppSec** e análise de vulnerabilidades.
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+A especialização foi feita **sem retreinar o modelo base**. Em vez disso, o comportamento do agente foi direcionado por meio de:
 
----
+- **Engenharia de contexto** (instruções e regras no `AGENTS.md`);
+- **Base conceitual** de segurança (`agent/knowledge/security-basics.md`);
+- **Persona** ajustada para postura de mentor em segurança (`agent/persona.md`);
+- **Skills** com fluxo operacional defensivo (em especial `skills/vulnerability-analysis/`).
 
-## ✨ Três palavras para começar
+O foco é **estritamente defensivo**: identificar falhas, avaliar risco com base em contexto, orientar correções seguras e validar mitigação, sem fornecer exploits ou payloads prontos para uso ofensivo.
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+## 2. Arquivos criados e alterados
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+- `app.py` — exemplo de código em Python/SQLite usado nos testes de análise (versão vulnerável e versão corrigida).
+- `agent/persona.md` — persona do agente, incluindo a especialização em segurança e postura de mentor.
+- `agent/knowledge/security-basics.md` — base conceitual (vulnerabilidade, ameaça, risco, Tríade CIA, avaliação de risco e boas práticas defensivas).
+- `AGENTS.md` — instruções centrais do agente, com registro da skill de análise de vulnerabilidades.
+- `skills/vulnerability-analysis/SKILL.md` — roteiro operacional da skill de análise de vulnerabilidades.
+- `skills/vulnerability-analysis/README.md` — documentação humana da skill.
+- `imagens/` — evidências em capturas de tela usadas neste README.
 
----
+## 3. Como executar
 
-## 🚀 Comece em 3 passos
+1. Clone o repositório:
+   ```bash
+   git clone <URL_DO_REPOSITORIO>
+   ```
+2. Entre na pasta raiz do projeto:
+   ```bash
+   cd dio-agent
+   ```
+3. Inicie o Hermes no terminal:
+   ```bash
+   hermes
+   ```
 
-### 1️⃣ Instale um harness
+> Pré-requisito: ter o Hermes instalado e configurado no ambiente. Com o projeto aberto, o agente carrega as instruções do `AGENTS.md` e os arquivos de contexto/skills deste repositório.
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+## 4. Evidências passo a passo
 
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+### Etapa 1 — SQL Injection em `app.py` e mitigação
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+**Código inicial com concatenação na query (vulnerável):**
 
-Baixe este repositório do jeito mais simples para você:
+![Código inicial vulnerável em app.py](imagens/app_teste_falha.PNG)
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
+**Prompt de análise AppSec, exploração, MITRE ATT&CK e correção:**
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+![Prompt 1 solicitando análise de segurança](imagens/prompt_1.PNG)
 
-### 3️⃣ Converse
+**Resposta identificando SQL Injection (CWE-89), MITRE ATT&CK (T1190) e correção com parâmetros:**
 
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+![Resposta 1 com identificação da vulnerabilidade e correção](imagens/resp_1.PNG)
 
----
+**Código corrigido com consulta parametrizada e `try/finally`:**
 
-## 🧩 As skills do agente
+![Código corrigido em app.py](imagens/app_teste_concertado.PNG)
 
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+### Etapa 2 — Criação e revisão da skill `vulnerability-analysis`
 
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+**Prompt pedindo revisão de ambiguidades no `SKILL.md`:**
 
----
+![Prompt 2 pedindo revisão de ambiguidades](imagens/prompt_2.PNG)
 
-## 📝 Modelos de prompt
+**Dúvida do agente na Etapa 1 sobre análise com código vs. sem código:**
 
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
+![Resposta 2 com dúvida sobre o fluxo da Etapa 1](imagens/resp_2.PNG)
 
-**🗺️ Plano de estudos**
+**Definição da regra de achado preliminar vs. coleta de contexto antes de fechar risco ou sugerir comandos:**
 
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
+![Prompt 3 definindo a regra de achado preliminar](imagens/prompt_3.PNG)
 
-**🔓 Destravar desafio**
+**Confirmação da atualização em `SKILL.md`:**
 
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
+![Resposta 3 confirmando a atualização](imagens/resp_3.PNG)
 
-**💡 Explicar conceito**
+**Diff mostrando as alterações aplicadas em `skills/vulnerability-analysis/SKILL.md`:**
 
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
+![Diff das alterações no SKILL.md](imagens/resp_alteration_3.PNG)
 
-**🧭 Caminho AI Builder**
+### Etapa 3 — Teste de laboratório (Servidor Ubuntu exposto)
 
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
+**Cenário de servidor Ubuntu de laboratório exposto na internet:**
 
----
+![Prompt 4 com cenário do servidor Ubuntu exposto](imagens/prompt_4.PNG)
 
-## 🔄 Mantenha o DIO Agent atualizado
+**Primeira pergunta de contexto sobre serviços e portas:**
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
+![Resposta 4 perguntando sobre serviços e portas](imagens/resp_4.PNG)
 
----
+**Contexto das portas 22 (SSH por senha), 80 (HTTP sem TLS) e 3306 (MySQL sem firewall):**
 
-## 🗂️ Estrutura do repositório
+![Prompt 5 com contexto das portas e serviços](imagens/prompt_5.PNG)
 
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
-├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
-```
+**Segunda pergunta de contexto sobre restrição da porta 3306:**
 
----
+![Resposta 5 perguntando sobre restrição do MySQL](imagens/resp_5.PNG)
 
-## 🤝 Contribua
+**Confirmação de restrição do MySQL e solicitação da análise completa:**
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+![Prompt 6 confirmando restrição e pedindo análise completa](imagens/prompt_6.PNG)
 
----
+**Análise estruturada de impacto, probabilidade, severidade e Tríade CIA:**
 
-## 💬 Sobre este projeto
+![Resposta 6 com análise estruturada de risco e CIA](imagens/resp_6.PNG)
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
+**MITRE ATT&CK (T1110.001 / T1190), ordem recomendada de mitigação e validação:**
 
-Bons estudos, e vem com a gente. 🚀
+![Continuação da resposta 6 com MITRE ATT&CK e mitigação](imagens/resp_continuation_6.PNG)
+
+## 5. Melhoria implementada
+
+Foi adotado um **formato padronizado de avaliação de risco** para tornar as análises comparáveis e consistentes entre cenários (código e infraestrutura):
+
+- **Impacto**: `[Baixo | Médio | Alto | Crítico]` — justificativa técnica e de negócio.
+- **Probabilidade**: `[Baixa | Média | Alta]` — justificativa baseada em exposição e complexidade de exploração.
+- **Severidade**: `[Baixa | Média | Alta | Crítica]` — síntese do risco resultante (combinação de impacto e probabilidade).
+- **Tríade CIA**: indicação explícita de quais pilares são afetados (**Confidencialidade**, **Integridade**, **Disponibilidade**).
+- **Validação**: orientação de como confirmar, em ambiente de laboratório, que a mitigação realmente eliminou a vulnerabilidade.
+
+Esse formato foi incorporado à skill `skills/vulnerability-analysis/SKILL.md` e sustentado pela base conceitual em `agent/knowledge/security-basics.md`, garantindo que o agente colete contexto antes de fechar risco e que a resposta final seja defensiva, rastreável e acionável.
